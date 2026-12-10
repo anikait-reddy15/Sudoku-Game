@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+
+<BorderPane fx:id="rootPane" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sudokuai.ui.MainController" styleClass="app-root">
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="12" right="18" bottom="12" left="18"/>
+            </padding>
+            <Label text="SUDOKU AI" styleClass="app-title"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox fx:id="centerContainer" alignment="CENTER" spacing="20">
+            <padding>
+                <Insets top="12" right="16" bottom="12" left="16"/>
+            </padding>
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="8" right="18" bottom="8" left="18"/>
+            </padding>
+            <Label fx:id="statusLabel" text="Ready." styleClass="status-text"/>
+        </HBox>
+    </bottom>
+</BorderPane>

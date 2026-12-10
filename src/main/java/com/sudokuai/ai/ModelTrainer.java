@@ -48,8 +48,8 @@ public class ModelTrainer {
         this.random = random;
     }
 
-    public MultiLayerNetwork buildNetwork() {
-        MultiLayerConfiguration conf = new NeuralNetConfiguration.Builder()
+    public MultiLayerConfiguration buildConfiguration() {
+        return new NeuralNetConfiguration.Builder()
                 .seed(42L)
                 .optimizationAlgo(OptimizationAlgorithm.STOCHASTIC_GRADIENT_DESCENT)
                 .weightInit(WeightInit.XAVIER)
@@ -71,15 +71,17 @@ public class ModelTrainer {
                         .activation(Activation.SOFTMAX)
                         .build())
                 .build();
+    }
 
-        MultiLayerNetwork net = new MultiLayerNetwork(conf);
+    public MultiLayerNetwork buildNetwork() {
+        MultiLayerNetwork net = new MultiLayerNetwork(buildConfiguration());
         net.init();
         return net;
     }
 
     public MultiLayerNetwork trainModel(int puzzleCount, int epochs) {
         List<Board> states = new ArrayList<>();
-        List<int[]> targets = new ArrayList<>(); // {row, col, digit}
+        List<int[]> targets = new ArrayList<>();
         Difficulty[] levels = Difficulty.values();
 
         for (int i = 0; i < puzzleCount; i++) {
@@ -101,7 +103,6 @@ public class ModelTrainer {
             }
             Collections.shuffle(emptyCells, random);
 
-            // Sample up to 6 intermediate states per puzzle
             int samples = Math.min(6, emptyCells.size());
             Board current = puzzle.copy();
             for (int s = 0; s < samples; s++) {

@@ -1,12 +1,15 @@
 package com.sudokuai.ai;
 
+import com.sudokuai.generator.PuzzleGenerator;
 import com.sudokuai.model.Board;
+import com.sudokuai.solver.BacktrackingSolver;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.Random;
 import org.deeplearning4j.nn.multilayer.MultiLayerNetwork;
 import org.nd4j.linalg.api.ndarray.INDArray;
 
@@ -17,6 +20,12 @@ public class SudokuHintModel {
     private final FeatureEncoder encoder;
 
     public SudokuHintModel(MultiLayerNetwork network, FeatureEncoder encoder) {
+        if (network == null) {
+            throw new IllegalArgumentException("MultiLayerNetwork must not be null");
+        }
+        if (encoder == null) {
+            throw new IllegalArgumentException("FeatureEncoder must not be null");
+        }
         this.network = network;
         this.encoder = encoder;
     }
@@ -38,17 +47,21 @@ public class SudokuHintModel {
                 }
             }
         } catch (IOException | RuntimeException ignored) {
-            // Fall through to quick on-demand training when no valid serialized ZIP exists yet
+            // Fall back to training a lightweight default model when no valid serialized ZIP exists
         }
 
         ModelTrainer trainer = new ModelTrainer(
                 encoder,
-                new com.sudokuai.generator.PuzzleGenerator(),
-                new com.sudokuai.solver.BacktrackingSolver(),
-                new java.util.Random(42L)
+                new PuzzleGenerator(),
+                new BacktrackingSolver(),
+                new Random(42L)
         );
         MultiLayerNetwork trained = trainer.trainModel(40, 8);
         return new SudokuHintModel(trained, encoder);
+    }
+
+    public MultiLayerNetwork getNetwork() {
+        return network;
     }
 
     public INDArray predictProbabilities(Board board) {

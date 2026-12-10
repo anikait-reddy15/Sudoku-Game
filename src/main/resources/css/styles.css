@@ -1,0 +1,100 @@
+.app-root {
+    -fx-background-color: #0f172a;
+    -fx-font-family: "Segoe UI", "Inter", "Arial", sans-serif;
+}
+
+.top-bar {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+}
+
+.app-title {
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.status-bar {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-width: 1 0 0 0;
+}
+
+.status-text {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13px;
+}
+
+.sudoku-board {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 8;
+}
+
+.sudoku-cell {
+    -fx-background-color: #ffffff;
+}
+
+.cell-fixed {
+    -fx-background-color: #e2e8f0;
+}
+
+.cell-peer {
+    -fx-background-color: #eff6ff;
+}
+
+.cell-selected {
+    -fx-background-color: #bfdbfe;
+}
+
+.cell-hint {
+    -fx-background-color: #bbf7d0;
+}
+
+.cell-conflict {
+    -fx-background-color: #fecaca;
+}
+
+.cell-value {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.value-fixed {
+    -fx-text-fill: #0f172a;
+}
+
+.value-user {
+    -fx-text-fill: #1d4ed8;
+}
+
+.value-conflict {
+    -fx-text-fill: #b91c1c;
+}
+
+.cell-notes {
+    -fx-font-size: 10px;
+    -fx-text-fill: #475569;
+}
+
+.control-panel {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 8;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8;
+}
+
+.panel-title {
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.control-panel .label {
+    -fx-text-fill: #cbd5e1;
+}
+
+.digit-button {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
