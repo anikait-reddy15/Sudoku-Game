@@ -65,6 +65,7 @@
                 <version>0.0.8</version>
                 <configuration>
                     <mainClass>com.sudokuai.SudokuApp</mainClass>
+                    <useModulePath>false</useModulePath>
                 </configuration>
             </plugin>
             <plugin>

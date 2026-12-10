@@ -1,4 +1,0 @@
---patch-module
-com.sudokuai=_
---add-reads
-com.sudokuai=ALL-UNNAMED

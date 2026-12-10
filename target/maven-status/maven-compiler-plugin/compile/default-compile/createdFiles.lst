@@ -4,10 +4,10 @@ com\sudokuai\ai\HintEngine$Hint.class
 com\sudokuai\generator\UniquenessChecker.class
 com\sudokuai\model\Move.class
 com\sudokuai\solver\SolverStep.class
+com\sudokuai\ai\TrainModelMain.class
 com\sudokuai\solver\SudokuSolver.class
 com\sudokuai\solver\SolverStep$StepType.class
 com\sudokuai\generator\PuzzleGenerator.class
-module-info.class
 com\sudokuai\ui\MainController$3.class
 com\sudokuai\solver\BacktrackingSolver.class
 com\sudokuai\SudokuApp.class
